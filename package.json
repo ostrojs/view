@@ -1,6 +1,6 @@
 {
     "name": "@ostro/view",
-    "version": "2.0.0-alpha.4",
+    "version": "2.0.0",
     "description": "View module for OstroJS",
     "scripts": {
         "build": "npm run lint:check && rm -rf build && ostro-build --prepare",
@@ -22,8 +22,8 @@
         }
     },
     "dependencies": {
-        "@ostro/contracts": "^2.0.0-alpha.6",
-        "@ostro/support": "^2.0.0-alpha.4",
+        "@ostro/contracts": "^2.0.0",
+        "@ostro/support": "^2.0.0",
         "lodash.get": "^4.4.2"
     },
     "engines": {
@@ -45,7 +45,7 @@
     },
     "homepage": "https://github.com/ostrojs/view#readme",
     "devDependencies": {
-        "@ostro/builder": "^2.0.0-alpha.5",
+        "@ostro/builder": "^2.0.0",
         "@types/jest": "^30.0.0",
         "@types/node": "^22.0.0",
         "jest": "^30.5.2",
