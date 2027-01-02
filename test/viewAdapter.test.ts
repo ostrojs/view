@@ -45,6 +45,27 @@ describe('ViewAdapter', () => {
         expect(adapterEngine.applyPathPrefix('index')).toBe(path.join('/views', 'index.pug'));
     });
 
+    test('applyPathPrefix resolves nested dotted view names', () => {
+        const adapter = new ViewAdapter({}, {
+            root: '/views',
+            extension: 'ejs'
+        });
+        expect(adapter.applyPathPrefix('admin.users.index')).toBe(path.join('/views', 'admin/users/index.ejs'));
+        expect(adapter.applyPathPrefix('welcome')).toBe(path.join('/views', 'welcome.ejs'));
+    });
+
+    test('renderFile reports an error for a missing dotted template', (done) => {
+        const adapter = new ViewAdapter({}, {
+            root: tmpDir,
+            extension: 'html'
+        });
+        adapter.renderFile('admin.missing', {}, (err, result) => {
+            expect(err).not.toBeNull();
+            expect(result).toBeUndefined();
+            done();
+        });
+    });
+
     test('renderFile successfully with mock adapter', (done) => {
         const mockEngine = {
             render: jest.fn((content, data, cb) => {
